@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffelito Coffee — Auditoriya Segmentatsiyasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --brand-gold: #c4a484;
+            --brand-bg: #0a0a0a;
+            --card-bg: #141414;
+            --border-color: #262626;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--brand-bg);
+            color: #d1d1d1;
+            scroll-behavior: smooth;
+        }
+
+        .dashboard-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            border-color: #3a3a3a;
+        }
+
+        .metric-value {
+            color: var(--brand-gold);
+            font-weight: 700;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            color: var(--brand-gold);
+            font-weight: 700;
+        }
+
+        .section-header::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th {
+            background-color: #1a1a1a;
+            color: #888;
+            font-weight: 600;
+            text-align: left;
+            padding: 16px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .highlight-box {
+            background: #1a1a1a;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .highlight-box:hover {
+            background: #1f1f1f;
+            border-color: var(--brand-gold);
+        }
+
+        .quote-box {
+            background: rgba(196, 164, 132, 0.03);
+            border-left: 3px solid var(--brand-gold);
+        }
+
+        /* Presentation spacing */
+        .slide-section {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        /* Animation for chart load */
+        canvas {
+            max-width: 100% !important;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION / PROGRESS BAR -->
+    <nav class="fixed top-0 left-0 w-full h-1 bg-stone-900 z-50">
+        <div id="progress" class="h-full bg-stone-600 transition-all duration-300" style="width: 0%"></div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+        
+        <!-- HEADER (Slide 1 Style) -->
+        <header class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-800 pb-12">
+            <div>
+                <p class="text-brand-gold font-bold tracking-[0.3em] uppercase text-xs mb-4">Auditoriya Hisoboti</p>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-none">
+                    Caffelito Coffee
+                </h1>
+            </div>
+            <div class="text-left md:text-right">
+                <p class="text-stone-500 text-lg uppercase tracking-widest font-light">Data-Analitik Hisoboti</p>
+                <p class="text-stone-600 text-sm">Fevral — Aprel 2024</p>
+            </div>
+        </header>
+
+        <!-- 1-BO‘LIM — UMUMIY AUDITORIYA TAVSIFI -->
+        <section class="slide-section">
+            <h2 class="section-header mb-12">Umumiy auditoriya tavsifi</h2>
+            <div class="grid lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-7">
+                    <p class="text-2xl md:text-4xl font-light leading-tight text-white mb-8">
+                        Caffelito Coffee Instagram auditoriyasi asosan <span class="text-brand-gold">yosh, shaharlik</span> va qahva madaniyatini yaxshi ko‘radigan foydalanuvchilardan iborat.
+                    </p>
+                    <p class="text-xl text-stone-400 leading-relaxed font-light">
+                        Ularning fikri va xatti-harakatlari qahvaning sifati, servis tezligi va “take away” qulayligiga juda sezgir.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+                    <div class="dashboard-card p-6 flex flex-col justify-center">
+                        <span class="text-stone-500 text-xs uppercase mb-2">Asosiy Fokus</span>
+                        <span class="text-white text-lg">Sifat va Tezlik</span>
+                    </div>
+                    <div class="dashboard-card p-6 flex flex-col justify-center">
+                        <span class="text-stone-500 text-xs uppercase mb-2">Asosiy Qulaylik</span>
+                        <span class="text-white text-lg">Take Away Format</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2 & 3 BO‘LIM — PROFIL VA QADRIYATLAR -->
+        <section class="slide-section">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Demografik Profil -->
+                <div class="dashboard-card p-10">
+                    <h2 class="section-header mb-8">Demografik profil</h2>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-[0.65rem] text-stone-500 uppercase mb-2 tracking-widest">Yosh oralig‘i</p>
+                            <p class="text-4xl metric-value">18–35 yosh</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-[0.65rem] text-stone-500 uppercase mb-2 tracking-widest">Asosiy guruhlar</p>
+                                <p class="text-white font-medium">Talabalar va yosh ofis xodimlari</p>
+                            </div>
+                            <div>
+                                <p class="text-[0.65rem] text-stone-500 uppercase mb-2 tracking-widest">Til</p>
+                                <p class="text-white font-medium">Rus va o‘zbek aralash</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-[0.65rem] text-stone-500 uppercase mb-2 tracking-widest">Hududlar</p>
+                            <p class="text-stone-300">Toshkent, viloyat markazlari va filiallar bor shaharlar (Guliston, Qo‘qon va boshqalar)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hayot Tarzi -->
+                <div class="dashboard-card p-10 flex flex-col">
+                    <h2 class="section-header mb-8">Hayot tarzi va qadriyatlar</h2>
+                    <div class="space-y-6 flex-grow">
+                        <p class="text-lg text-stone-200 font-light leading-relaxed">
+                            Tez ritmli shahar hayoti, ish yoki o‘qish orasida “coffee break”. Instagramda vizual atmosfera va “cosy” kayfiyatni yaxshi ko‘rish.
+                        </p>
+                        <div class="space-y-3 pt-6">
+                            <p class="text-[0.65rem] text-stone-500 uppercase mb-4 tracking-widest">Muhim omillar</p>
+                            <div class="flex items-center gap-4 bg-stone-900/50 p-4 rounded-xl border border-stone-800">
+                                <span class="text-brand-gold font-bold">01</span>
+                                <span class="text-white">Qulaylik</span>
+                            </div>
+                            <div class="flex items-center gap-4 bg-stone-900/50 p-4 rounded-xl border border-stone-800">
+                                <span class="text-brand-gold font-bold">02</span>
+                                <span class="text-white">Navbat tezligi</span>
+                            </div>
+                            <div class="flex items-center gap-4 bg-stone-900/50 p-4 rounded-xl border border-stone-800">
+                                <span class="text-brand-gold font-bold">03</span>
+                                <span class="text-white">Personalning xushmuomalaligi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-BO‘LIM — AUDITORIYA SEGMENTATSIYASI -->
+        <section class="slide-section">
+            <h2 class="section-header mb-12">Auditoriya segmentatsiyasi</h2>
+            <div class="dashboard-card p-10 grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 h-64">
+                        <canvas id="segmentChart"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col pointer-events-none">
+                            <span class="text-3xl font-bold text-white">100%</span>
+                            <span class="text-[0.6rem] text-stone-500 uppercase tracking-tighter">Umumiy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <div class="overflow-hidden rounded-xl border border-stone-800">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Segment nomi</th>
+                                    <th>Ulushi (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-white font-medium">Yosh ofis xodimlari</td>
+                                    <td class="text-right text-brand-gold font-bold">60%</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-white font-medium">Talabalar va yoshlar</td>
+                                    <td class="text-right text-brand-gold font-bold">25%</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-white font-medium">Oilaviy / juftliklar</td>
+                                    <td class="text-right text-brand-gold font-bold">15%</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-stone-500 italic">Coffee lovers</td>
+                                    <td class="text-right text-stone-500 font-medium">Sifat segmenti</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-BO‘LIM — SEGMENTLAR BO‘YICHA BATAFSIL -->
+        <section class="slide-section">
+            <h2 class="section-header mb-12">Segmentlar tahlili</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Office -->
+                <div class="dashboard-card p-8 group">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Yosh ofis xodimlari</h3>
+                        <span class="px-3 py-1 bg-brand-gold/10 text-brand-gold text-xs rounded-full border border-brand-gold/20">23–35 yosh</span>
+                    </div>
+                    <p class="text-stone-400 text-sm mb-6 leading-relaxed">Xatti-harakat: ishga kelib-ketishda kofe oladi</p>
+                    <div class="mb-6">
+                        <p class="text-[0.6rem] text-stone-500 uppercase mb-3 tracking-widest font-bold">Asosiy Qadriyatlar</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Barqaror sifat</span>
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">07:00dan ish boshlash</span>
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Filial ko‘pligi</span>
+                        </div>
+                    </div>
+                    <div class="quote-box p-5 rounded-xl text-stone-300 text-sm italic">
+                        “Har doim shu yerga kelaman, xizmat tez, kofe sifatli; ba’zida odam ko‘pligi noqulay.”
+                    </div>
+                </div>
+
+                <!-- Students -->
+                <div class="dashboard-card p-8 group">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Talabalar va yoshlar</h3>
+                        <span class="px-3 py-1 bg-brand-gold/10 text-brand-gold text-xs rounded-full border border-brand-gold/20">18–24 yosh</span>
+                    </div>
+                    <p class="text-stone-400 text-sm mb-6 leading-relaxed">Xatti-harakat: selfie, stories, “cozy” joy izlaydi</p>
+                    <div class="mb-6">
+                        <p class="text-[0.6rem] text-stone-500 uppercase mb-3 tracking-widest font-bold">Asosiy Qadriyatlar</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Arzonroq ichimliklar</span>
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Mavsumiy menyu</span>
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Shinam atmosfera</span>
+                        </div>
+                    </div>
+                    <div class="quote-box p-5 rounded-xl text-stone-300 text-sm italic">
+                        “Atmosfera yoqimli, o‘tirib gaplashish uchun zo‘r; aksiyali ichimliklar yoqadi.”
+                    </div>
+                </div>
+
+                <!-- Couples -->
+                <div class="dashboard-card p-8 group">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Oilaviy va juftliklar</h3>
+                        <span class="px-3 py-1 bg-brand-gold/10 text-brand-gold text-xs rounded-full border border-brand-gold/20">25+ yosh</span>
+                    </div>
+                    <p class="text-stone-400 text-sm mb-6 leading-relaxed">Xatti-harakat: dam olish, uchrashuv joyi</p>
+                    <div class="mb-6">
+                        <p class="text-[0.6rem] text-stone-500 uppercase mb-3 tracking-widest font-bold">Asosiy Qadriyatlar</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Sokin muhit</span>
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Desertlar</span>
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Joy qulayligi</span>
+                        </div>
+                    </div>
+                    <div class="quote-box p-5 rounded-xl text-stone-300 text-sm italic">
+                        “Dam olish uchun yaxshi joy, faqat ba’zida odam ko‘p bo‘ladi.”
+                    </div>
+                </div>
+
+                <!-- Coffee Lovers -->
+                <div class="dashboard-card p-8 group">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Coffee lovers</h3>
+                        <span class="px-3 py-1 bg-brand-gold/10 text-brand-gold text-xs rounded-full border border-brand-gold/20">Haqiqiy hakamlar</span>
+                    </div>
+                    <p class="text-stone-400 text-sm mb-6 leading-relaxed">Qahva sifati va retseptlarga talabchan</p>
+                    <div class="mb-6">
+                        <p class="text-[0.6rem] text-stone-500 uppercase mb-3 tracking-widest font-bold">Asosiy Qiziqishlar</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Crema va Roasting</span>
+                            <span class="bg-stone-900 border border-stone-800 px-3 py-1 rounded-lg text-xs">Barista mahorati</span>
+                        </div>
+                    </div>
+                    <div class="quote-box p-5 rounded-xl text-stone-300 text-sm italic">
+                        “Kofesi juda zo‘r, bu yerda haqiqiy kofe ta’mi bor.”
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6-BO‘LIM — REAKSIYALAR -->
+        <section class="slide-section">
+            <h2 class="section-header mb-12">Kontent va reaksiyalar</h2>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="dashboard-card p-8 lg:col-span-2">
+                    <p class="text-[0.6rem] text-stone-500 uppercase mb-6 tracking-widest font-bold">Yoqadigan kontent turlari</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="highlight-box p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-stone-900 flex items-center justify-center text-xs text-brand-gold border border-stone-800">1</div>
+                            <span class="text-stone-200">Yangi filial ochilishi</span>
+                        </div>
+                        <div class="highlight-box p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-stone-900 flex items-center justify-center text-xs text-brand-gold border border-stone-800">2</div>
+                            <span class="text-stone-200">Mavsumiy ichimliklar</span>
+                        </div>
+                        <div class="highlight-box p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-stone-900 flex items-center justify-center text-xs text-brand-gold border border-stone-800">3</div>
+                            <span class="text-stone-200">“Minnatdorchilik” postlari</span>
+                        </div>
+                        <div class="highlight-box p-4 rounded-xl flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-stone-900 flex items-center justify-center text-xs text-brand-gold border border-stone-800">4</div>
+                            <span class="text-stone-200">Reels qahva videolari</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="dashboard-card p-6 border-l-4 border-red-900/40">
+                        <p class="text-[0.6rem] text-red-500 uppercase mb-2 tracking-widest font-bold">Og‘riqli nuqta</p>
+                        <p class="text-white">Gavjumlik va navbat</p>
+                    </div>
+                    <div class="dashboard-card p-6">
+                        <p class="text-[0.6rem] text-stone-500 uppercase mb-4 tracking-widest font-bold">Top Izohlar</p>
+                        <div class="space-y-2">
+                            <div class="bg-stone-900/50 p-2 px-4 rounded-lg text-xs text-stone-400">“Kofesi juda zo‘r”</div>
+                            <div class="bg-stone-900/50 p-2 px-4 rounded-lg text-xs text-stone-400">“Sevimli qahvam shu yerda”</div>
+                            <div class="bg-stone-900/50 p-2 px-4 rounded-lg text-xs text-stone-400">“Atmosfera yoqimli”</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="mt-24 pt-12 border-t border-stone-900 text-center pb-12">
+            <p class="text-stone-600 text-xs tracking-widest uppercase">Caffelito Coffee • Maxfiy Auditoriya Hisoboti • 2024</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Progress bar logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+        };
+
+        // Chart.js init
+        window.onload = function() {
+            const ctx = document.getElementById('segmentChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Yosh ofis xodimlari', 'Talabalar va yoshlar', 'Oilaviy / juftliklar'],
+                    datasets: [{
+                        data: [60, 25, 15],
+                        backgroundColor: [
+                            '#c4a484',
+                            '#3a3a3a',
+                            '#1a1a1a'
+                        ],
+                        borderColor: '#0a0a0a',
+                        borderWidth: 6,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1a1a1a',
+                            titleColor: '#c4a484',
+                            bodyColor: '#fff',
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false
+                        }
+                    },
+                    cutout: '80%'
+                }
+            });
+        };
+    </script>
+</body>
+</html>
